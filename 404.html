@@ -29,6 +29,7 @@
     var f = document.createElement("iframe");
     f.dataset.src = EXEC + "?id=" + encodeURIComponent(id);
     if (id === "tyrnir-29-11-2026") f.dataset.src += "&revision=december-winter";
+    if (id === "tyrnir-02-12-2026") f.dataset.src += "&revision=october-stickers";
     f.title = "Турнир";
     f.setAttribute("allow", "clipboard-write");
     document.body.appendChild(document.getElementById("embed-status-template").content.cloneNode(true));
