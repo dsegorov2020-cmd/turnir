@@ -4,16 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Магазин · Турнир</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#2a1250;--yellow:#ffd43d;--purple:#6713c5;font-family:system-ui,-apple-system,sans-serif;color:var(--ink)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:repeating-conic-gradient(from -8deg at 50% 26%,#5b0fb3 0deg 12deg,#7118d0 12deg 24deg);background-attachment:fixed;padding:24px 16px 36px}
 main{max-width:760px;margin:auto}
 header{text-align:center;color:white;margin-bottom:20px}
-.brand{display:flex;align-items:center;justify-content:center;gap:14px;margin:20px 0 12px}
-.logo{font-size:clamp(34px,9vw,66px);letter-spacing:2px;font-weight:950;line-height:1;transform:rotate(-3deg);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;text-shadow:2px 5px 0 var(--ink)}
+.brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vw,34px);margin:20px 0 clamp(26px,5vw,56px)}
+.logo{display:inline-block;font-family:"Baloo 2","Comic Sans MS",system-ui,sans-serif;font-size:clamp(50px,17vw,126px);letter-spacing:1px;font-weight:800;line-height:1;white-space:nowrap;transform:rotate(-2deg);-webkit-text-stroke:3px var(--ink);text-shadow:0 6px 0 var(--ink),0 10px 18px rgba(0,0,0,.35)}
 .logo span:nth-child(4n+1){color:#ff5d73}.logo span:nth-child(4n+2){color:#4d7cff}.logo span:nth-child(4n+3){color:#2ecc71}.logo span:nth-child(4n+4){color:#ffd23f}
-.brand img{width:clamp(64px,17vw,110px);height:auto;filter:drop-shadow(0 5px 0 #2a1250);transform:rotate(7deg)}
+.brand img{width:clamp(170px,58vw,308px);aspect-ratio:3/2;object-fit:contain;height:auto;filter:drop-shadow(0 5px 5px rgba(0,0,0,.4));animation:start-sticker-turn 8s ease-in-out infinite}
+@keyframes start-sticker-turn{0%,72%{transform:rotate(8deg)}96%,100%{transform:rotate(368deg)}}
+@media(max-width:375px){.logo{-webkit-text-stroke:2px var(--ink)}}
+@media(prefers-reduced-motion:reduce){.brand img{animation:none;transform:rotate(8deg)}}
 h1{font-size:clamp(30px,7vw,48px);margin:8px 0;text-shadow:0 3px 0 var(--ink)}
 header p{margin:0;font-size:clamp(15px,4vw,20px);font-weight:700;color:#f1ddff}
 .back{display:inline-flex;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:11px;padding:8px 13px;text-decoration:none;font-size:14px;font-weight:800;box-shadow:0 3px 0 var(--ink)}
@@ -29,19 +34,20 @@ button:focus-visible,a:focus-visible{outline:3px solid #ad80fc;outline-offset:3p
 .note{margin:24px 0 0;background:#eadbff;border:3px solid var(--ink);border-radius:18px;padding:15px 18px;font-weight:700;color:#52228d;text-align:center;font-size:14px}
 dialog{width:min(90%,380px);border:3px solid var(--ink);border-radius:20px;padding:24px;background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--ink);text-align:center}
 dialog::backdrop{background:#210b44b3}dialog h2{margin:0 0 10px}dialog p{line-height:1.5}
-@media(max-width:520px){body{padding:14px 10px 26px}.brand{margin:17px 0 8px}.product{grid-template-columns:68px minmax(0,1fr) 76px;gap:9px;padding:11px 8px;border-radius:16px}.details h2{font-size:16px}.details ul{font-size:11px}.buy{padding:10px 4px;font-size:13px;border-radius:10px}.autograph{border-radius:9px}.autograph span{font-size:17px}.note{margin-top:19px}}
+@media(max-width:520px){body{padding:14px 10px 26px}.brand{margin:17px 0 clamp(26px,5vw,56px)}.product{grid-template-columns:68px minmax(0,1fr) 76px;gap:9px;padding:11px 8px;border-radius:16px}.details h2{font-size:16px}.details ul{font-size:11px}.buy{padding:10px 4px;font-size:13px;border-radius:10px}.autograph{border-radius:9px}.autograph span{font-size:17px}.note{margin-top:19px}}
 @media(max-width:340px){.product{grid-template-columns:51px minmax(0,1fr) 64px;gap:6px}.details h2{font-size:14px}.details ul{font-size:10px}.buy{font-size:12px}.autograph span{font-size:13px}}
 .purchase-action{display:grid;gap:7px;justify-items:stretch}
 .price{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:22px;line-height:1;color:var(--ink)}
 .coin{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;border:2px solid #fff1ae;border-radius:50%;background:radial-gradient(circle,#eab900 0 43%,#f7cb0d 46% 63%,#ffeb83 65% 70%,#bc9007 73% 83%,#ffeaa0 86%);box-shadow:0 1px 2px #9e701b,inset 0 0 0 1px #d5aa2c;color:#fbd444;text-shadow:0 1px 1px #c99504;font-size:14px;font-weight:900}
 @media(max-width:520px){.price{font-size:17px;gap:4px}.coin{width:21px;height:21px;border-width:2px;font-size:12px}.purchase-action{gap:6px}}
+.sketch-note{margin:13px 0 0;text-align:center;color:#f1ddff;font-weight:600;font-size:13px}
 </style>
 </head>
 <body>
 <main>
   <a class="back" href="../">← На главную</a>
   <header>
-    <div class="brand"><span class="logo" aria-hidden="true"><span>Т</span><span>У</span><span>Р</span><span>Н</span><span>И</span><span>Р</span></span><img src="../player-games-sticker.webp" alt="2 3 4 Player Games"></div>
+    <div class="brand"><img src="../player-games-sticker.webp" alt="2 3 4 Player Games"><span class="logo" aria-hidden="true"><span>Т</span><span>У</span><span>Р</span><span>Н</span><span>И</span><span>Р</span></span></div>
     <h1>Магазин</h1>
     <p>Коллекция автографов игроков</p>
   </header>
@@ -73,6 +79,7 @@ dialog::backdrop{background:#210b44b3}dialog h2{margin:0 0 10px}dialog p{line-he
     </article>
   </section>
   <p class="note">50% стоимости каждого автографа получает игрок, которому он принадлежит.</p>
+  <p class="sketch-note">Автографы представлены в виде эскизов</p>
 </main>
 <dialog id="purchase"><h2 id="purchaseTitle"></h2><p>Продажа автографов скоро откроется.</p><form method="dialog"><button class="close">Закрыть</button></form></dialog>
 <script>
