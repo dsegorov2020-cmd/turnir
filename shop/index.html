@@ -41,6 +41,7 @@ dialog::backdrop{background:#210b44b3}dialog h2{margin:0 0 10px}dialog p{line-he
 .coin{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;border:2px solid #fff1ae;border-radius:50%;background:radial-gradient(circle,#eab900 0 43%,#f7cb0d 46% 63%,#ffeb83 65% 70%,#bc9007 73% 83%,#ffeaa0 86%);box-shadow:0 1px 2px #9e701b,inset 0 0 0 1px #d5aa2c;color:#fbd444;text-shadow:0 1px 1px #c99504;font-size:14px;font-weight:900}
 @media(max-width:520px){.price{font-size:17px;gap:4px}.coin{width:21px;height:21px;border-width:2px;font-size:12px}.purchase-action{gap:6px}}
 .sketch-note{margin:13px 0 0;text-align:center;color:#f1ddff;font-weight:600;font-size:13px}
+dialog p a{color:#6713c5;font-weight:800;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -81,11 +82,11 @@ dialog::backdrop{background:#210b44b3}dialog h2{margin:0 0 10px}dialog p{line-he
   <p class="note">50% стоимости каждого автографа получает игрок, которому он принадлежит.</p>
   <p class="sketch-note">Автографы представлены в виде эскизов</p>
 </main>
-<dialog id="purchase"><h2 id="purchaseTitle"></h2><p>Продажа автографов скоро откроется.</p><form method="dialog"><button class="close">Закрыть</button></form></dialog>
+<dialog id="purchase"><h2 id="purchaseTitle"></h2><p>Заказать в ТГ <a href="https://t.me/tyrnir1234" target="_blank" rel="noopener noreferrer">@tyrnir1234</a></p><form method="dialog"><button class="close">Закрыть</button></form></dialog>
 <script>
 const purchase = document.getElementById('purchase');
 document.querySelectorAll('.buy').forEach(button => button.addEventListener('click', () => {
-  document.getElementById('purchaseTitle').textContent = 'Автограф: ' + button.dataset.player;
+  document.getElementById('purchaseTitle').textContent = 'Автограф «' + button.dataset.player + '»';
   purchase.showModal();
 }));
 </script>
