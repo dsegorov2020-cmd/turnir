@@ -31,6 +31,10 @@ dialog{width:min(90%,380px);border:3px solid var(--ink);border-radius:20px;paddi
 dialog::backdrop{background:#210b44b3}dialog h2{margin:0 0 10px}dialog p{line-height:1.5}
 @media(max-width:520px){body{padding:14px 10px 26px}.brand{margin:17px 0 8px}.product{grid-template-columns:68px minmax(0,1fr) 76px;gap:9px;padding:11px 8px;border-radius:16px}.details h2{font-size:16px}.details ul{font-size:11px}.buy{padding:10px 4px;font-size:13px;border-radius:10px}.autograph{border-radius:9px}.autograph span{font-size:17px}.note{margin-top:19px}}
 @media(max-width:340px){.product{grid-template-columns:51px minmax(0,1fr) 64px;gap:6px}.details h2{font-size:14px}.details ul{font-size:10px}.buy{font-size:12px}.autograph span{font-size:13px}}
+.purchase-action{display:grid;gap:7px;justify-items:stretch}
+.price{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:22px;line-height:1;color:var(--ink)}
+.coin{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;border:3px solid #fff0ab;border-radius:50%;background:radial-gradient(circle,#f6c413 0%,#edb509 57%,#ffe66a 60%,#d39b05 72%,#f9d33e 100%);box-shadow:0 1px 2px #a46819,inset 0 0 0 1px #b98006;color:#c99104;text-shadow:0 1px #ffe57a;font-size:15px;font-weight:900}
+@media(max-width:520px){.price{font-size:17px;gap:4px}.coin{width:21px;height:21px;border-width:2px;font-size:12px}.purchase-action{gap:6px}}
 </style>
 </head>
 <body>
@@ -45,30 +49,30 @@ dialog::backdrop{background:#210b44b3}dialog h2{margin:0 0 10px}dialog p{line-he
     <article class="product">
       <div class="autograph" aria-hidden="true"><span>Денис</span></div>
       <div class="details"><h2>Автограф Дениса</h2><ul><li>1 место октябрьского турнира</li><li>4 место ноябрьского турнира</li></ul></div>
-      <button class="buy" type="button" data-player="Денис" aria-label="Купить автограф: Денис">Купить</button>
+      <div class="purchase-action"><div class="price" aria-label="100 монет"><span class="coin" aria-hidden="true">1</span><span aria-hidden="true">100</span></div><button class="buy" type="button" data-player="Денис" aria-label="Купить автограф: Денис">Купить</button></div>
     </article>
     <article class="product">
       <div class="autograph" aria-hidden="true"><span>Тимур</span></div>
       <div class="details"><h2>Автограф Тимура</h2><ul><li>3 место октябрьского турнира</li><li>1 место ноябрьского турнира</li></ul></div>
-      <button class="buy" type="button" data-player="Тимур" aria-label="Купить автограф: Тимур">Купить</button>
+      <div class="purchase-action"><div class="price" aria-label="100 монет"><span class="coin" aria-hidden="true">1</span><span aria-hidden="true">100</span></div><button class="buy" type="button" data-player="Тимур" aria-label="Купить автограф: Тимур">Купить</button></div>
     </article>
     <article class="product">
       <div class="autograph" aria-hidden="true"><span>Миша</span></div>
       <div class="details"><h2>Автограф Миши</h2><ul><li>2 место октябрьского турнира</li><li>2 место ноябрьского турнира</li></ul></div>
-      <button class="buy" type="button" data-player="Миша" aria-label="Купить автограф: Миша">Купить</button>
+      <div class="purchase-action"><div class="price" aria-label="100 монет"><span class="coin" aria-hidden="true">1</span><span aria-hidden="true">100</span></div><button class="buy" type="button" data-player="Миша" aria-label="Купить автограф: Миша">Купить</button></div>
     </article>
     <article class="product">
       <div class="autograph" aria-hidden="true"><span>Кирилл</span></div>
       <div class="details"><h2>Автограф Кирилла</h2><ul><li>3 место ноябрьского турнира</li></ul></div>
-      <button class="buy" type="button" data-player="Кирилл" aria-label="Купить автограф: Кирилл">Купить</button>
+      <div class="purchase-action"><div class="price" aria-label="100 монет"><span class="coin" aria-hidden="true">1</span><span aria-hidden="true">100</span></div><button class="buy" type="button" data-player="Кирилл" aria-label="Купить автограф: Кирилл">Купить</button></div>
     </article>
     <article class="product">
       <div class="autograph" aria-hidden="true"><span>Елисей</span></div>
       <div class="details"><h2>Автограф Елисея</h2><ul><li>4 место октябрьского турнира</li></ul></div>
-      <button class="buy" type="button" data-player="Елисей" aria-label="Купить автограф: Елисей">Купить</button>
+      <div class="purchase-action"><div class="price" aria-label="100 монет"><span class="coin" aria-hidden="true">1</span><span aria-hidden="true">100</span></div><button class="buy" type="button" data-player="Елисей" aria-label="Купить автограф: Елисей">Купить</button></div>
     </article>
   </section>
-  <p class="note">Автографы представлены в виде эскизов. Покупки и цены появятся позже.</p>
+  <p class="note">50% стоимости каждого автографа получает игрок, которому он принадлежит.</p>
 </main>
 <dialog id="purchase"><h2 id="purchaseTitle"></h2><p>Продажа автографов скоро откроется.</p><form method="dialog"><button class="close">Закрыть</button></form></dialog>
 <script>
