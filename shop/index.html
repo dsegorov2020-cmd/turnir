@@ -4,14 +4,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Магазин · Турнир</title>
-<link rel="stylesheet" href="../tournament-placeholder.css">
+<style>
+:root{--ink:#2a1250;--yellow:#ffd43d;--purple:#6713c5;font-family:system-ui,-apple-system,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:repeating-conic-gradient(from -8deg at 50% 26%,#5b0fb3 0deg 12deg,#7118d0 12deg 24deg);background-attachment:fixed;padding:24px 16px 36px}
+main{max-width:760px;margin:auto}
+header{text-align:center;color:white;margin-bottom:20px}
+.brand{display:flex;align-items:center;justify-content:center;gap:14px;margin:20px 0 12px}
+.logo{font-size:clamp(34px,9vw,66px);letter-spacing:2px;font-weight:950;line-height:1;transform:rotate(-3deg);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;text-shadow:2px 5px 0 var(--ink)}
+.logo span:nth-child(4n+1){color:#ff5d73}.logo span:nth-child(4n+2){color:#4d7cff}.logo span:nth-child(4n+3){color:#2ecc71}.logo span:nth-child(4n+4){color:#ffd23f}
+.brand img{width:clamp(64px,17vw,110px);height:auto;filter:drop-shadow(0 5px 0 #2a1250);transform:rotate(7deg)}
+h1{font-size:clamp(30px,7vw,48px);margin:8px 0;text-shadow:0 3px 0 var(--ink)}
+header p{margin:0;font-size:clamp(15px,4vw,20px);font-weight:700;color:#f1ddff}
+.back{display:inline-flex;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:11px;padding:8px 13px;text-decoration:none;font-size:14px;font-weight:800;box-shadow:0 3px 0 var(--ink)}
+.products{display:grid;gap:12px}
+.product{display:grid;grid-template-columns:100px minmax(0,1fr) 112px;align-items:center;gap:16px;padding:15px;background:#fcf9ff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 5px 0 var(--ink)}
+.autograph{display:grid;place-items:center;aspect-ratio:1;border:2px solid #b79be9;border-radius:12px;background:linear-gradient(145deg,#fff 12%,#eee4ff 40%,#f9f6ff 65%,#d5baff 100%);box-shadow:inset 0 0 10px #bca6ed77,0 3px 5px #5b359c28;overflow:hidden;color:#41247a}
+.autograph span{font-family:"Segoe Script","Snell Roundhand","Brush Script MT",cursive;font-size:clamp(16px,3vw,25px);font-style:italic;line-height:1.1;padding:5px;text-align:center;transform:rotate(-13deg);border-bottom:2px solid #41247a}
+.details h2{margin:0 0 7px;font-size:clamp(17px,3.7vw,25px);font-weight:850;line-height:1.12}
+.details ul{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:clamp(12px,2.9vw,15px);font-weight:600;line-height:1.35;color:#533875}
+.buy,.close{font:inherit;font-weight:850;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:13px;box-shadow:0 3px 0 #bd8523;cursor:pointer;padding:12px 9px}
+.buy:hover,.close:hover{background:#ffe573}.buy:active,.close:active{transform:translateY(2px);box-shadow:none}
+button:focus-visible,a:focus-visible{outline:3px solid #ad80fc;outline-offset:3px}
+.note{margin:24px 0 0;background:#eadbff;border:3px solid var(--ink);border-radius:18px;padding:15px 18px;font-weight:700;color:#52228d;text-align:center;font-size:14px}
+dialog{width:min(90%,380px);border:3px solid var(--ink);border-radius:20px;padding:24px;background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--ink);text-align:center}
+dialog::backdrop{background:#210b44b3}dialog h2{margin:0 0 10px}dialog p{line-height:1.5}
+@media(max-width:520px){body{padding:14px 10px 26px}.brand{margin:17px 0 8px}.product{grid-template-columns:68px minmax(0,1fr) 76px;gap:9px;padding:11px 8px;border-radius:16px}.details h2{font-size:16px}.details ul{font-size:11px}.buy{padding:10px 4px;font-size:13px;border-radius:10px}.autograph{border-radius:9px}.autograph span{font-size:17px}.note{margin-top:19px}}
+@media(max-width:340px){.product{grid-template-columns:51px minmax(0,1fr) 64px;gap:6px}.details h2{font-size:14px}.details ul{font-size:10px}.buy{font-size:12px}.autograph span{font-size:13px}}
+</style>
 </head>
 <body>
-<main class="placeholder">
-  <span class="icon" aria-hidden="true">🛒</span>
-  <h1>Магазин</h1>
-  <p>Здесь скоро будет магазин.</p>
-  <a href="../">← На главную</a>
+<main>
+  <a class="back" href="../">← На главную</a>
+  <header>
+    <div class="brand"><span class="logo" aria-hidden="true"><span>Т</span><span>У</span><span>Р</span><span>Н</span><span>И</span><span>Р</span></span><img src="../player-games-sticker.webp" alt="2 3 4 Player Games"></div>
+    <h1>Магазин</h1>
+    <p>Коллекция автографов игроков</p>
+  </header>
+  <section class="products" aria-label="Автографы игроков">
+    <article class="product">
+      <div class="autograph" aria-hidden="true"><span>Денис</span></div>
+      <div class="details"><h2>Автограф Дениса</h2><ul><li>1 место октябрьского турнира</li><li>4 место ноябрьского турнира</li></ul></div>
+      <button class="buy" type="button" data-player="Денис" aria-label="Купить автограф: Денис">Купить</button>
+    </article>
+    <article class="product">
+      <div class="autograph" aria-hidden="true"><span>Тимур</span></div>
+      <div class="details"><h2>Автограф Тимура</h2><ul><li>3 место октябрьского турнира</li><li>1 место ноябрьского турнира</li></ul></div>
+      <button class="buy" type="button" data-player="Тимур" aria-label="Купить автограф: Тимур">Купить</button>
+    </article>
+    <article class="product">
+      <div class="autograph" aria-hidden="true"><span>Миша</span></div>
+      <div class="details"><h2>Автограф Миши</h2><ul><li>2 место октябрьского турнира</li><li>2 место ноябрьского турнира</li></ul></div>
+      <button class="buy" type="button" data-player="Миша" aria-label="Купить автограф: Миша">Купить</button>
+    </article>
+    <article class="product">
+      <div class="autograph" aria-hidden="true"><span>Кирилл</span></div>
+      <div class="details"><h2>Автограф Кирилла</h2><ul><li>3 место ноябрьского турнира</li></ul></div>
+      <button class="buy" type="button" data-player="Кирилл" aria-label="Купить автограф: Кирилл">Купить</button>
+    </article>
+    <article class="product">
+      <div class="autograph" aria-hidden="true"><span>Елисей Миша</span></div>
+      <div class="details"><h2>Автограф Елисея Миши</h2><ul><li>4 место октябрьского турнира</li></ul></div>
+      <button class="buy" type="button" data-player="Елисей Миша" aria-label="Купить автограф: Елисей Миша">Купить</button>
+    </article>
+  </section>
+  <p class="note">Автографы представлены в виде эскизов. Покупки и цены появятся позже.</p>
 </main>
+<dialog id="purchase"><h2 id="purchaseTitle"></h2><p>Продажа автографов скоро откроется.</p><form method="dialog"><button class="close">Закрыть</button></form></dialog>
+<script>
+const purchase = document.getElementById('purchase');
+document.querySelectorAll('.buy').forEach(button => button.addEventListener('click', () => {
+  document.getElementById('purchaseTitle').textContent = 'Автограф: ' + button.dataset.player;
+  purchase.showModal();
+}));
+</script>
 </body>
 </html>
